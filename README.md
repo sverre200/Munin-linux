@@ -16,7 +16,7 @@ Looking for Windows? [Munin for Windows is here](https://github.com/sverre200/Jo
    ```
 
 3. Start it. Your desktop asks which screen Munin may record: choose it, and let the desktop remember the choice. Munin adds itself to your application menu and keeps recording in the background while its window is closed.
-4. Press **Alt+F10** to save the last 5 minutes. On Hyprland you add the key to your own configuration first, see below.
+4. Press **F8** to save the last 5 minutes. On Hyprland you add the key to your own configuration first, see below.
 
 It is one file. Nothing is installed, and it needs no administrator rights.
 
@@ -51,7 +51,7 @@ Hyprland leaves a few things to your own configuration. Munin never changes it; 
 - **The save key:** Settings, Recording, "Save hotkey". In `hyprland.conf`:
 
   ```
-  bind = ALT, F10, exec, /path/to/Munin-linux-x86_64.AppImage --save
+  bind = , F8, exec, /path/to/Munin-linux-x86_64.AppImage --save
   ```
 
 - **Starting when you log in:** Settings, General.
