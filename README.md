@@ -29,7 +29,7 @@ It is one file. Nothing is installed, and it needs no administrator rights.
 
 ## What has been tried
 
-This is the first public release, and few people have used it yet.
+Munin for Linux is new, and few people have used it yet.
 
 | | |
 |---|---|
