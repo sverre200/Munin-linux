@@ -20,6 +20,8 @@ Looking for Windows? [Munin for Windows is here](https://github.com/sverre200/Jo
 
 It is one file. Nothing is installed, and it needs no administrator rights.
 
+On NixOS, install it from this repository's flake instead: see [NixOS](#nixos).
+
 ## What it needs
 
 - **A 64-bit PC (x86_64) with a recent Linux**: Ubuntu 24.04 or newer, or another distribution with glibc 2.39 or newer. It doesn't start on Debian 12 or Ubuntu 22.04.
@@ -35,7 +37,8 @@ Munin for Linux is new, and few people have used it yet.
 |---|---|
 | Hyprland on Arch, NVIDIA RTX 3080 | used on a real PC |
 | KDE Plasma 6 | only in a virtual machine |
-| GNOME, Sway and other desktops | not tried |
+| NixOS 26.11 with Sway | only in a virtual machine, without recording |
+| GNOME and other desktops | not tried |
 | AMD and Intel graphics cards | not tried |
 
 If you run it on something that isn't in the first row, [say how it went](https://github.com/sverre200/Munin-linux/issues/new), also when it just works.
@@ -56,6 +59,48 @@ Hyprland leaves a few things to your own configuration. Munin never changes it; 
 
 - **Starting when you log in:** Settings, General.
 - **Notifications** need a program such as mako, dunst or swaync, and the tray icon needs a bar with a tray, such as Waybar's. Without a tray, start Munin again to open its window, and run it with `--quit` to end it.
+
+## NixOS
+
+This repository is a flake with Munin in it, made from the latest release's AppImage and pinned by its checksum. Flakes have to be switched on: `nix.settings.experimental-features = [ "nix-command" "flakes" ];`.
+
+To try it without installing anything:
+
+```
+nix run github:sverre200/Munin-linux
+```
+
+To install it, add it to your system's `flake.nix`:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    munin.url = "github:sverre200/Munin-linux";
+  };
+
+  outputs = { nixpkgs, munin, ... }: {
+    nixosConfigurations.my-pc = nixpkgs.lib.nixosSystem {
+      modules = [
+        ./configuration.nix
+        { environment.systemPackages = [ munin.packages.x86_64-linux.default ]; }
+      ];
+    };
+  };
+}
+```
+
+Then run `sudo nixos-rebuild switch --flake .#my-pc`, with your configuration's own name for `my-pc`. Munin is in your application menu, and its command is `munin`.
+
+Your configuration also needs what Munin needs everywhere:
+
+- **Your desktop's screen-sharing portal:** `programs.hyprland.enable = true;` brings Hyprland's and `programs.sway.enable = true;` the wlr one. KDE Plasma and GNOME bring their own.
+- **PipeWire:** `services.pipewire.enable = true;`. Most desktop configurations have it already.
+- **The graphics card's video encoder:** `hardware.graphics.enable = true;` and the card's driver. For NVIDIA that is `services.xserver.videoDrivers = [ "nvidia" ];`. For Intel, also `hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];`. AMD's comes with Mesa.
+
+The flake uses its own copy of nixpkgs. If your system is on another NixOS version, add `munin.inputs.nixpkgs.follows = "nixpkgs";` to the inputs. Munin then runs on the same C library as your graphics drivers.
+
+On NixOS, Munin doesn't update itself, and Settings, Updates says so. To get the latest release, run `nix flake update munin` and rebuild. To remove it, first use "Remove Munin" in Settings, Updates: it removes what Munin keeps outside its program and stops Munin starting when you log in. Then take Munin out of your configuration and rebuild.
 
 ## Updates
 
