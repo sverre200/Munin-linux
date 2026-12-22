@@ -1,0 +1,79 @@
+# Maintainer: sverre200 (https://github.com/sverre200/Munin-linux/issues)
+
+pkgname=munin-clips
+pkgver=0.1.96
+pkgrel=1
+pkgdesc='Always-on game clipping: save the last minutes of your screen with a key'
+arch=('x86_64')
+url='https://github.com/sverre200/Munin-linux'
+license=('LicenseRef-Proprietary AND LGPL-2.1-or-later')
+# The libraries the AppImage takes from the system, PipeWire, and what the
+# desktop is asked through. Everything else is in it.
+depends=('bash'
+         'e2fsprogs'
+         'expat'
+         'fontconfig'
+         'freetype2'
+         'fribidi'
+         'glibc'
+         'gmp'
+         'harfbuzz'
+         'hicolor-icon-theme'
+         'libdrm'
+         'libgcc'
+         'libglvnd'
+         'libgpg-error'
+         'libpipewire'
+         'libstdc++'
+         'libva'
+         'libx11'
+         'libxcb'
+         'mesa'
+         'pipewire'
+         'pipewire-session-manager'
+         'wayland'
+         'xdg-desktop-portal'
+         'xdg-utils')
+optdepends=('curl: the list of releases in Settings'
+            'intel-media-driver: recording with Intel graphics'
+            'nvidia-utils: recording with NVIDIA graphics'
+            'pipewire-pulse: sound in the editor'
+            'xdg-desktop-portal-gnome: recording on GNOME'
+            'xdg-desktop-portal-hyprland: recording on Hyprland'
+            'xdg-desktop-portal-kde: recording on KDE Plasma'
+            'xdg-desktop-portal-wlr: recording on Sway and other wlroots desktops')
+# The programs stay as they were released; the AppImage has some empty folders.
+options=('!strip' '!debug' '!emptydirs')
+_appimage="Munin-$pkgver-linux-$CARCH.AppImage"
+source=("$url/releases/download/linux-v$pkgver/$_appimage"
+        'munin.sh')
+sha256sums=('5b1e4e43b55278a7ff697a12ef78b2ecabf83972a1c9001c6394bea240b006e0'
+            '803b54def3ffd61f4506264891c712769729ec87e1ce48253948a2666cbb0887')
+
+prepare() {
+  chmod +x "$_appimage"
+  rm -rf squashfs-root
+  "./$_appimage" --appimage-extract > /dev/null
+}
+
+package() {
+  local _app="$pkgdir/opt/$pkgname" _id=io.github.sverre200.JondisClip _icon
+
+  install -d "$pkgdir/opt"
+  cp -a squashfs-root "$_app"
+  # The AppImage's folders are open to their owner only.
+  chmod -R u=rwX,go=rX "$_app"
+
+  install -Dm755 munin.sh "$pkgdir/usr/bin/munin"
+
+  # The menu entry and its icons. While the entry is here, Munin doesn't add
+  # itself to the menu.
+  install -Dm644 -t "$pkgdir/usr/share/applications" "$_app/usr/share/applications/$_id.desktop"
+  for _icon in "$_app"/usr/share/icons/hicolor/*/apps/"$_id".png; do
+    install -Dm644 "$_icon" "$pkgdir/${_icon#"$_app/"}"
+  done
+
+  # The licences of everything in the AppImage, and the sources that go with them.
+  install -d "$pkgdir/usr/share/licenses"
+  ln -s "/opt/$pkgname/usr/share/doc/$pkgname" "$pkgdir/usr/share/licenses/$pkgname"
+}

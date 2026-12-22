@@ -20,7 +20,7 @@ Looking for Windows? [Munin for Windows is here](https://github.com/sverre200/Jo
 
 It is one file. Nothing is installed, and it needs no administrator rights.
 
-On NixOS, install it from this repository's flake instead: see [NixOS](#nixos).
+On Arch Linux and NixOS you can install it as a package instead: see [Arch Linux](#arch-linux) and [NixOS](#nixos).
 
 ## What it needs
 
@@ -38,6 +38,7 @@ Munin for Linux is new, and few people have used it yet.
 | Hyprland on Arch, NVIDIA RTX 3080 | used on a real PC |
 | KDE Plasma 6 | only in a virtual machine |
 | NixOS 26.11 with Sway | only in a virtual machine, without recording |
+| The Arch Linux package | only on a test machine, without recording |
 | GNOME and other desktops | not tried |
 | AMD and Intel graphics cards | not tried |
 
@@ -59,6 +60,23 @@ Hyprland leaves a few things to your own configuration. Munin never changes it; 
 
 - **Starting when you log in:** Settings, General.
 - **Notifications** need a program such as mako, dunst or swaync, and the tray icon needs a bar with a tray, such as Waybar's. Without a tray, start Munin again to open its window, and run it with `--quit` to end it.
+
+## Arch Linux
+
+The `arch` folder in this repository has a recipe for a package, made from the latest release's AppImage and pinned by its checksum. Munin isn't in the AUR yet.
+
+To make the package and install it:
+
+```
+sudo pacman -S --needed base-devel git
+git clone --depth 1 https://github.com/sverre200/Munin-linux.git
+cd Munin-linux/arch
+makepkg -si
+```
+
+Munin is then in your application menu, and its command is `munin`. On Hyprland, set up what is described above as well: Settings shows the lines with the right command.
+
+This package doesn't update itself, and Settings, Updates says so. To get the latest release, run `git pull` in that folder and then `makepkg -si` again. To remove it, first use "Remove Munin" in Settings, Updates: it removes what Munin keeps outside its program and stops Munin starting when you log in. Then run `sudo pacman -Rns munin-clips`.
 
 ## NixOS
 
