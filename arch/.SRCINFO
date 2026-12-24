@@ -1,6 +1,6 @@
 pkgbase = munin-clips
 	pkgdesc = Always-on game clipping: save the last minutes of your screen with a key
-	pkgver = 0.1.96
+	pkgver = 0.2.11
 	pkgrel = 1
 	url = https://github.com/sverre200/Munin-linux
 	arch = x86_64
@@ -41,9 +41,9 @@ pkgbase = munin-clips
 	options = !strip
 	options = !debug
 	options = !emptydirs
-	source = https://github.com/sverre200/Munin-linux/releases/download/linux-v0.1.96/Munin-0.1.96-linux-x86_64.AppImage
+	source = https://github.com/sverre200/Munin-linux/releases/download/linux-v0.2.11/Munin-0.2.11-linux-x86_64.AppImage
 	source = munin.sh
-	sha256sums = 5b1e4e43b55278a7ff697a12ef78b2ecabf83972a1c9001c6394bea240b006e0
+	sha256sums = 2fe70f50bb654b69e244904e6c3122e72b847b4f49117a7727972324a71cc5f1
 	sha256sums = 803b54def3ffd61f4506264891c712769729ec87e1ce48253948a2666cbb0887
 
 pkgname = munin-clips

@@ -1,7 +1,7 @@
 # Maintainer: sverre200 (https://github.com/sverre200/Munin-linux/issues)
 
 pkgname=munin-clips
-pkgver=0.1.96
+pkgver=0.2.11
 pkgrel=1
 pkgdesc='Always-on game clipping: save the last minutes of your screen with a key'
 arch=('x86_64')
@@ -47,7 +47,7 @@ options=('!strip' '!debug' '!emptydirs')
 _appimage="Munin-$pkgver-linux-$CARCH.AppImage"
 source=("$url/releases/download/linux-v$pkgver/$_appimage"
         'munin.sh')
-sha256sums=('5b1e4e43b55278a7ff697a12ef78b2ecabf83972a1c9001c6394bea240b006e0'
+sha256sums=('2fe70f50bb654b69e244904e6c3122e72b847b4f49117a7727972324a71cc5f1'
             '803b54def3ffd61f4506264891c712769729ec87e1ce48253948a2666cbb0887')
 
 prepare() {
