@@ -44,7 +44,7 @@ Munin for Linux is new, and few people have used it yet.
 
 If you run it on something that isn't in the first row, [say how it went](https://github.com/sverre200/Munin-linux/issues/new), also when it just works.
 
-Known limits: monitors set to 10-bit colour can't be recorded yet. GNOME shows no tray icon without an extension: start Munin again to open its window.
+Known limits: monitors set to 10-bit colour are recorded as ordinary 8-bit clips, which hasn't been tried on a real 10-bit monitor yet. GNOME shows no tray icon without an extension: start Munin again to open its window.
 
 ## Hyprland
 
