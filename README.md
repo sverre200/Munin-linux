@@ -2,7 +2,7 @@
 
 Always-on game clipping for Linux. It quietly keeps the last few minutes of your screen and sound, and saves them when you press a key. It's built to stay out of your game's way.
 
-Looking for Windows? [Munin for Windows is here](https://github.com/sverre200/JondisClip).
+Looking for Windows? [Munin for Windows is here](https://github.com/sverre200/Munin).
 
 ## Download
 
